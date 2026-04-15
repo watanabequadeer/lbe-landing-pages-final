@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学校行事を、深い学びに変える｜LbE Japan — GVS・PBL・立命館APU研修</title>
+  <meta name="description" content="探究×多文化×地域で、生徒の自己効力感を育む。修学旅行・総合的な探究・英語学習を、問い・対話・省察・行動へつなぐ設計。累計2,000校以上の導入実績。" />
+  <style>
+    :root {
+      --ink: #0f1f1c;
+      --muted: #4a5754;
+      --bg: #f5f8f6;
+      --hero: #164038;
+      --hero-text: #f7fcfa;
+      --accent: #0f6b56;
+      --accent-hover: #0d5a48;
+      --card: #ffffff;
+      --line: #c8d9d2;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .skip {
+      position: absolute;
+      left: -9999px;
+      z-index: 999;
+    }
+    .skip:focus {
+      left: 1rem;
+      top: 1rem;
+      padding: 0.5rem 1rem;
+      background: var(--card);
+      border: 2px solid var(--accent);
+    }
+    .site-header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--ink); }
+    .brand span { font-weight: 500; color: var(--muted); font-size: 0.9rem; }
+    .nav-alt { font-size: 0.9rem; font-weight: 600; text-decoration: none; color: var(--muted); }
+    .nav-alt:hover { color: var(--accent); }
+    .hero {
+      background: linear-gradient(160deg, var(--hero) 0%, #0f3028 100%);
+      color: var(--hero-text);
+      padding: 3rem 1.25rem 3.5rem;
+    }
+    .hero .inner { max-width: 72rem; margin: 0 auto; }
+    .hero .tagline {
+      font-size: 0.85rem;
+      opacity: 0.88;
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.04em;
+    }
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.32;
+      max-width: 22ch;
+    }
+    .hero .core-line {
+      margin: 0 0 1rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      opacity: 0.95;
+      max-width: 28rem;
+    }
+    .hero .lead {
+      margin: 0 0 1.75rem;
+      font-size: 1.0625rem;
+      opacity: 0.92;
+      max-width: 40rem;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.65rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-light {
+      background: #fff;
+      color: var(--hero);
+    }
+    .btn-light:hover { background: #e8f5f0; }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.45);
+    }
+    .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 3rem 0; }
+    section h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .section-intro { color: var(--muted); margin: 0 0 1.5rem; max-width: 44rem; }
+    .purpose-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.75rem 1.5rem;
+      border-left: 5px solid var(--accent);
+    }
+    .purpose-box p { margin: 0; font-size: 1.05rem; }
+    .purpose-box .sub { margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+    .list-check {
+      margin: 0;
+      padding-left: 1.25rem;
+      max-width: 40rem;
+    }
+    .list-check li { margin-bottom: 0.5rem; }
+    .value-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .value-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .value-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.35rem 1.25rem;
+      font-size: 0.95rem;
+    }
+    .value-card strong { display: block; margin-bottom: 0.4rem; color: var(--ink); font-size: 1rem; }
+    .perspective-grid {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .perspective-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .perspective-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .perspective-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1rem;
+      font-size: 0.9rem;
+    }
+    .perspective-card strong { display: block; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--ink); }
+    .cycle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: flex-start;
+      margin: 1.25rem 0 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+    .cycle span {
+      background: #e8f2ed;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .cycle .arrow { color: var(--muted); font-weight: 600; padding: 0 0.15rem; }
+    .phases {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .phases { grid-template-columns: repeat(3, 1fr); }
+    }
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.35rem 1.2rem;
+    }
+    .phase-card .label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+    .phase-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .phase-card p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+    .grid-3 {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .product-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem 1.35rem;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 16px rgba(15,31,28,0.05);
+    }
+    .product-card .num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .product-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .product-card .meta {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .product-card p { margin: 0; font-size: 0.95rem; }
+    .product-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 1rem 0 0;
+      padding: 1rem 1.15rem;
+      background: #eef4f1;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .recommend {
+      margin-top: 1.75rem;
+      padding: 1.5rem 1.35rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .recommend h3 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+    .recommend ul { margin: 0; padding-left: 1.2rem; font-size: 0.95rem; color: var(--muted); }
+    .recommend li { margin-bottom: 0.5rem; }
+    .bullets-2 {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .bullets-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .bullet {
+      background: var(--card);
+      padding: 1.15rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+    .bullet strong { display: block; margin-bottom: 0.35rem; color: var(--ink); }
+    .pillars {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .pillars { grid-template-columns: repeat(3, 1fr); }
+    }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.35rem 1.2rem;
+      text-align: center;
+    }
+    .pillar strong { display: block; font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--ink); }
+    .pillar p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .stats {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+    }
+    .stat .num { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .stat .label { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
+    .quote-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.35rem;
+      border-left: 4px solid var(--accent);
+      background: var(--card);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .data th, .data td {
+      padding: 0.75rem 0.6rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .data thead th { background: #e8f2ed; font-weight: 700; }
+    .data tbody tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; margin-top: 1rem; }
+    .flow-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    .flow-list li {
+      counter-increment: step;
+      position: relative;
+      padding: 1.1rem 1rem 1.1rem 3.25rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 0.65rem;
+    }
+    .flow-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.85rem;
+      height: 1.85rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .faq-item { padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+    .faq-item:first-of-type { padding-top: 0; }
+    .faq-item:last-of-type { border-bottom: none; }
+    .faq-item dt { font-weight: 800; margin: 0; }
+    .faq-item dd { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    .cta-panel {
+      background: var(--hero);
+      color: var(--hero-text);
+      padding: 3rem 1.25rem;
+      text-align: center;
+    }
+    .cta-panel h2 { color: #fff; margin: 0 0 0.65rem; }
+    .cta-panel p { margin: 0 0 1.5rem; opacity: 0.9; max-width: 32rem; margin-left: auto; margin-right: auto; }
+    .cta-panel .btn-light { color: var(--hero); }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: center;
+      align-items: center;
+    }
+    .site-footer {
+      padding: 2rem 1.25rem 2.5rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      background: var(--card);
+      border-top: 1px solid var(--line);
+    }
+    .site-footer .legal { margin-top: 1rem; font-size: 0.75rem; line-height: 1.6; max-width: 42rem; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <div class="inner">
+      <div class="brand">LbE <span>Learn by Experience</span></div>
+      <a class="nav-alt" href="agents-final.html">旅行会社・パートナー向け</a>
+    </div>
+  </header>
+  <header class="hero">
+    <div class="inner">
+      <p class="tagline">株式会社 LbE Japan ／ 教育機関の皆様へ</p>
+      <h1>学校行事を、“学びの変容”につなげる。<br />探究 × 多文化 × 地域で、生徒の自己効力感を育むプログラム</h1>
+      <p class="core-line">学校行事を、深い学びに変える設計力</p>
+      <p class="lead">
+        修学旅行、総合的な探究、英語学習。<br />
+        それぞれをバラバラに終わらせず、問い・対話・省察・行動へつなぐ設計を行います。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#materials">学校向け資料をダウンロード</a>
+        <a class="btn btn-ghost" href="#inquiry">相談する</a>
+        <a class="btn btn-ghost" href="#cases">導入事例を見る</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section aria-labelledby="challenges">
+      <div class="wrap">
+        <h2 id="challenges">学校が抱えやすい課題</h2>
+        <p class="section-intro">行事や体験を「続く学び」に接続しきれない——そんな現場の声に、LbEの設計は応えます。</p>
+        <ul class="list-check">
+          <li>学校行事が「良い体験」で終わってしまう</li>
+          <li>探究との接続まで設計しきれない</li>
+          <li>英語学習が実践につながりにくい</li>
+          <li>教員側の企画・運営負荷が大きい</li>
+        </ul>
+      </div>
+    </section>
+    <section aria-labelledby="value-lbe" style="background:#e8f0ec;">
+      <div class="wrap">
+        <h2 id="value-lbe">LbEが提供する価値</h2>
+        <p class="section-intro">LbEは「体験を探究に変える仕組みを設計する」と明言しています。単なる体験提供との違いは、次の3点にあります。</p>
+        <div class="value-grid">
+          <div class="value-card">
+            <strong>体験を探究に変える設計</strong>
+            問いと探究の流れが見えるようにし、カリキュラムや単元と接続しやすい形に整えます。
+          </div>
+          <div class="value-card">
+            <strong>多文化・地域・対話を学びに変える進行</strong>
+            ファシリテーションと場の設計により、出会いが「情報」で終わらないようにします。
+          </div>
+          <div class="value-card">
+            <strong>やりっぱなしにしない省察設計</strong>
+            体験後の振り返り・発表までを見据え、学びの定着と次の行動へつなげます。
+          </div>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="design">
+      <div class="wrap">
+        <h2 id="design">学びのデザイン</h2>
+        <p class="section-intro">単なる体験プログラムではないことを示す中核です。学校向け資料で整理されている「4つの視点」と学習サイクルを、ページ上で一望できるようにしています。</p>
+        <h3 style="font-size:1.1rem;margin:1.5rem 0 0.75rem;">4つの視点</h3>
+        <div class="perspective-grid">
+          <div class="perspective-card"><strong>グローバル</strong>世界と自分の関わりを考える視点</div>
+          <div class="perspective-card"><strong>地域・コミュニティ</strong>身近な場所を教材にする視点</div>
+          <div class="perspective-card"><strong>多様性・多文化理解</strong>異なる背景と向き合う視点</div>
+          <div class="perspective-card"><strong>コミュニケーション</strong>対話と表現を通じて学ぶ視点</div>
+        </div>
+        <h3 style="font-size:1.1rem;margin:1.5rem 0 0.75rem;">学習サイクル</h3>
+        <div class="cycle" aria-label="学習サイクル: Experience, Inquiry, Reflection, Action">
+          <span>Experience</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span>Inquiry</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span>Reflection</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span>Action</span>
+        </div>
+        <p class="section-intro" style="margin-top:1rem;margin-bottom:0;">体験から問い、省察し、行動へ——「やりっぱなし」を防ぐ流れを、プログラム設計に組み込みます。</p>
+      </div>
+    </section>
+    <section aria-labelledby="phases" style="background:#f0f4f2;">
+      <div class="wrap">
+        <h2 id="phases">3フェーズで学習効果を最大化</h2>
+        <p class="section-intro">教員の現場感覚に合わせ、Before／During／Afterで役割と成果を共有しやすくします。</p>
+        <div class="phases">
+          <div class="phase-card">
+            <div class="label">BEFORE</div>
+            <h3>事前学習</h3>
+            <p>目的・問い・用語の土台づくり。現場の準備負荷を下げつつ、当日の学びの深さを確保します。</p>
+          </div>
+          <div class="phase-card">
+            <div class="label">DURING</div>
+            <h3>体験・対話</h3>
+            <p>多文化・地域・協働の場で、参加型の学びが生まれるよう進行を設計します。</p>
+          </div>
+          <div class="phase-card">
+            <div class="label">AFTER</div>
+            <h3>省察・発表</h3>
+            <p>振り返りと共有を通じて定着させ、次の探究や行動につなげます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="programs" aria-labelledby="programs-h">
+      <div class="wrap">
+        <h2 id="programs-h">プログラム一覧</h2>
+        <p class="section-intro">まずはラインの特徴を掴み、詳細は資料・相談で貴校に合う組み合わせを一緒に決めましょう。横並びだけにせず、下の比較表とおすすめケースもご活用ください。</p>
+        <div class="grid-3">
+          <article class="product-card">
+            <div class="num">GVS</div>
+            <h3>Global Village for Students</h3>
+            <p class="meta">15〜800名 ／ 半日〜3日 ／ 全国対応</p>
+            <p>日本在住の留学生とともに英語を使って学ぶ協働体験研修。修学旅行・宿泊研修・校外学習など、規模と場面に幅を持たせられます。</p>
+          </article>
+          <article class="product-card">
+            <div class="num">PBL</div>
+            <h3>Place Based Learning</h3>
+            <p class="meta">15〜30名 ／ 半日〜1週間 ／ 大分・沖縄・ハワイ・台湾</p>
+            <p>地域密着型探究研修。地域の特色と社会課題をテーマに深く探究し、ファシリテーター・メンターが伴走します。</p>
+          </article>
+          <article class="product-card">
+            <div class="num">立命館APU研修</div>
+            <h3>立命館アジア太平洋大学（APU）</h3>
+            <p class="meta">15〜800名 ／ 半日〜複数日 ／ APUキャンパスほか</p>
+            <p>APU学生（国内・国際）と卒業生がプログラムをデザイン・運営。高大接続や多文化キャンパスでの学びに適します。</p>
+          </article>
+        </div>
+        <p class="product-note">海外系プログラム（例：ハワイ、台湾）はPBLラインでご案内します。必要に応じて地域・日程を分けて設計することも可能です。</p>
+        <h3 style="font-size:1.1rem;margin:2rem 0 0.5rem;">比較表</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th scope="col">ライン</th>
+                <th scope="col">対象人数</th>
+                <th scope="col">実施日数</th>
+                <th scope="col">実施地域</th>
+                <th scope="col">向いている目的</th>
+                <th scope="col">主な成果のイメージ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">GVS</th>
+                <td>15〜800名</td>
+                <td>半日〜3日</td>
+                <td>全国</td>
+                <td>英語で協働する体験を、修学旅行・大人数で組みたい</td>
+                <td>多文化との対話、英語使用の実感、協働の経験</td>
+              </tr>
+              <tr>
+                <th scope="row">PBL</th>
+                <td>15〜30名</td>
+                <td>半日〜1週間</td>
+                <td>大分・沖縄・ハワイ・台湾</td>
+                <td>地域・社会課題に踏み込む探究を重視したい</td>
+                <td>探究プロセス、地域理解、問いの深まり</td>
+              </tr>
+              <tr>
+                <th scope="row">立命館APU研修</th>
+                <td>15〜800名</td>
+                <td>半日〜複数日</td>
+                <td>APUキャンパスほか</td>
+                <td>高大接続・大学キャンパスでの学びを組み込みたい</td>
+                <td>自己効力感、進路イメージ、多文化環境の体験</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="cases" class="recommend">
+          <h3>おすすめケース（例）</h3>
+          <ul>
+            <li><strong>修学旅行で英語と多文化を一気に</strong> → 人数・日程の融通がききやすい <strong>GVS</strong> を検討</li>
+            <li><strong>探究のテーマと地域を深くつなげたい</strong> → <strong>PBL</strong>（国内・海外エリアは目的に合わせて選定）</li>
+            <li><strong>高大接続や大学での学びを体感させたい</strong> → <strong>立命館APU研修</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="student-change" style="background:#e8f0ec;">
+      <div class="wrap">
+        <h2 id="student-change">生徒に起こる変化</h2>
+        <p class="section-intro">学校向けの整理どおり、プログラムを通じた変化を共有しやすい言葉で示します。</p>
+        <div class="bullets-2">
+          <div class="bullet">
+            <strong>動機の向上</strong>
+            学びへの興味・関心が具体化し、次の取り組みにつながりやすくなります。
+          </div>
+          <div class="bullet">
+            <strong>自己効力感</strong>
+            「できた」「伝えられた」という実感が、挑戦への土台になります。
+          </div>
+          <div class="bullet">
+            <strong>将来像の明確化</strong>
+            多様な人や場との出会いを通じて、進路や関わり方のイメージが広がります。
+          </div>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="school-value">
+      <div class="wrap">
+        <h2 id="school-value">学校にとっての導入価値</h2>
+        <p class="section-intro">現場の課題に直結する3本柱です。</p>
+        <div class="pillars">
+          <div class="pillar">
+            <strong>探究学習の実質化</strong>
+            <p>体験と単元・探究テーマを接続し、報告や評価に使える学びの痕跡を残せます。</p>
+          </div>
+          <div class="pillar">
+            <strong>教員の負担軽減</strong>
+            <p>設計・進行・安全面のすり合わせを支援し、企画・運営の負荷を下げます。</p>
+          </div>
+          <div class="pillar">
+            <strong>未来のリーダー育成</strong>
+            <p>多文化・地域・協働を通じ、次の社会で必要とされる資質の土台を育みます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="results" style="background:#f0f4f2;">
+      <div class="wrap">
+        <h2 id="results">実績・参加者の声</h2>
+        <p class="section-intro">多くの教育機関にご利用いただいています。</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="num">2,000校以上</div>
+            <div class="label">累計導入校数</div>
+          </div>
+          <div class="stat">
+            <div class="num">20万人以上</div>
+            <div class="label">累計参加生徒数</div>
+          </div>
+          <div class="stat">
+            <div class="num">90%以上</div>
+            <div class="label">プログラム満足度</div>
+          </div>
+        </div>
+        <p class="section-intro" style="margin-top:1.25rem;margin-bottom:0;font-size:0.85rem;">
+          ※ 数値の集計期間・定義・対象範囲は、公開時の注記またはお問い合わせ時にご確認ください。将来的にはページ下部に補足を記載することを推奨します。
+        </p>
+        <div class="quote-box">
+          導入校・参加者の声は、お問い合わせ時に事例資料としてご案内できます（<a href="#inquiry">相談</a>・<a href="#materials">資料請求</a>よりお申し付けください）。
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="purpose">
+      <div class="wrap">
+        <h2 id="purpose">LbEの理念（Purpose）</h2>
+        <p class="section-intro">まずは学校の悩みに答える順番に情報を並べ、そのうえでLbEの存在意義をお伝えします。</p>
+        <div class="purpose-box">
+          <p><strong>「人生が変わる体験」を、設計する。</strong></p>
+          <p class="sub">感動の提供ではなく、変化を起こす仕組みを設計することに、LbEの存在意義があります。体験を通じて人と地域と世界がつながり、学びを通じて社会を変えられると誰もが信じられる世界を目指します。</p>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="flow">
+      <div class="wrap">
+        <h2 id="flow">ご利用の流れ（例）</h2>
+        <ol class="flow-list">
+          <li>お問い合わせ・ヒアリング（目的、人数、日程、カリキュラムとの接続）</li>
+          <li>プログラム案のご提案・お見積り</li>
+          <li>校内・保護者向け説明のサポート（必要に応じて）</li>
+          <li>実施（当日運営・安全管理は事前にすり合わせ）</li>
+          <li>振り返り・フォロー（形式はご相談ください）</li>
+        </ol>
+      </div>
+    </section>
+    <section aria-labelledby="price" style="background:#e8f0ec;">
+      <div class="wrap">
+        <h2 id="price">料金について</h2>
+        <p class="section-intro">
+          料金は参加人数、日程、プログラムライン、実施地域およびオプションにより異なります。お見積りは無料です。旅行会社様経由の場合は、貴校のご契約形態に合わせてご案内します。
+        </p>
+      </div>
+    </section>
+    <section aria-labelledby="faq">
+      <div class="wrap">
+        <h2 id="faq">よくある相談</h2>
+        <dl>
+          <div class="faq-item">
+            <dt>修学旅行での導入は可能ですか</dt>
+            <dd>可能です。人数・日程・地域に合わせて、GVSやPBLなどをご提案します。旅行会社様経由の場合も、仕様への組み込みについて個別にご相談ください。</dd>
+          </div>
+          <div class="faq-item">
+            <dt>探究学習との接続はできますか</dt>
+            <dd>可能です。問いの設定から振り返り・発表まで、探究の流れに沿った設計が可能です。事前ヒアリングで単元や探究テーマを伺います。</dd>
+          </div>
+          <div class="faq-item">
+            <dt>英語力に不安がある生徒でも参加できますか</dt>
+            <dd>はい。レベルに応じた進行や、日本語・英語のバランス調整など、現場に合わせて設計します。ご心配な点はお問い合わせ時にお知らせください。</dd>
+          </div>
+          <div class="faq-item">
+            <dt>学校ごとの目的に応じたカスタマイズは可能ですか</dt>
+            <dd>可能です。目的・学年・人数・日程に合わせて、プログラム内容や進行を調整します。</dd>
+          </div>
+          <div class="faq-item">
+            <dt>何ヶ月前から相談すればよいですか</dt>
+            <dd>日程や調整事項によりますが、早めのご相談ほど選択肢が広がります。まずは現状のご希望をお聞かせください。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <section id="inquiry" class="cta-panel" aria-labelledby="inquiry-h">
+      <h2 id="inquiry-h">次の一歩</h2>
+      <p>貴校の目的に合わせたご提案、資料、事例についてお気軽にお問い合わせください。</p>
+      <div class="cta-row">
+        <!-- 本番環境では下記 href をフォーム・予約URLに差し替えてください -->
+        <a class="btn btn-light" id="materials" href="#">学校向け資料をダウンロード</a>
+        <a class="btn btn-ghost" href="#">オンライン相談を予約</a>
+        <a class="btn btn-ghost" href="#">事例を問い合わせる</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><strong>株式会社 LbE Japan</strong></p>
+    <p>Learn by Experience — 世界と自分をつなぐ「学びの仕組み」をデザインするグローバル教育企業</p>
+    <p class="legal">掲載内容は予告なく変更する場合があります。プログラム内容・実施条件は年度・事情により見直されることがあります。実績数値の定義・集計期間については、お問い合わせにてご確認ください。</p>
+  </footer>
+</body>
+</html>
